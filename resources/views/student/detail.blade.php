@@ -1,14 +1,47 @@
-@extends('layouts.app')
-@section('title', 'Student Details')
-@section('content')
-<div class="panel">
-    <h2>Student Details</h2>
-    <p><strong>Name:</strong> {{ $student->name }}</p>
-    <p><strong>Email:</strong> {{ $student->email }}</p>
-    <p><strong>Phone:</strong> {{ $student->phone }}</p>
-    <p><strong>Address:</strong> {{ $student->address ?? 'Not provided' }}</p>
-    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth ?? 'Not provided' }}</p>
-    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
-    <a href="{{ route('students.index') }}">Back to Students</a>
-</div>
-@endsection
+<x-layouts.app title="Student Details">
+
+    <h1>Student Details</h1>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <td>{{ $student->name }}</td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td>{{ $student->email }}</td>
+        </tr>
+
+        <tr>
+            <th>Phone</th>
+            <td>{{ $student->phone }}</td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td>{{ $student->address ?? 'Not available' }}</td>
+        </tr>
+
+        <tr>
+            <th>Date of Birth</th>
+            <td>{{ $student->date_of_birth?->format('d M Y') ?? 'Not available' }}</td>
+        </tr>
+
+        <tr>
+            <th>Age</th>
+            <td>{{ $student->age ?? 'Not available' }}</td>
+        </tr>
+    </table>
+
+    <p>
+        <a href="{{ route('students.edit', $student) }}" class="btn">
+            Edit Student
+        </a>
+
+        <a href="{{ route('students.index') }}" class="btn">
+            Back to Students
+        </a>
+    </p>
+
+</x-layouts.app>
